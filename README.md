@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover-16x9.jpg" alt="cred-ability — CRED-ABILITY is a comprehensive credential management ecosystem designed to transform how digital credentials are detected" width="100%" />
+</p>
+
 # CRED-ABILITY
 
 A revolutionary credential management ecosystem designed to transform how digital identities and sensitive credentials are captured, managed, and secured across digital platforms.
