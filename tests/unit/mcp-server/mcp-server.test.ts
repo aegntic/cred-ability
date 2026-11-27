@@ -220,7 +220,7 @@ describe('MCPServer', () => {
       const context = {
         service_dependencies: [{
           service: ServiceType.AWS,
-          dependency_type: 'direct',
+          dependency_type: 'direct' as const,
           confidence: 0.95
         }],
         potential_vulnerabilities: [{
@@ -243,7 +243,7 @@ describe('MCPServer', () => {
       const context = {
         service_dependencies: [{
           service: ServiceType.AWS,
-          dependency_type: 'direct',
+          dependency_type: 'direct' as const,
           confidence: 0.95
         }],
         potential_vulnerabilities: [{
@@ -265,7 +265,7 @@ describe('MCPServer', () => {
       const context = {
         service_dependencies: [{
           service: ServiceType.GENERIC,
-          dependency_type: 'direct',
+          dependency_type: 'direct' as const,
           confidence: 0.95
         }],
         potential_vulnerabilities: [{

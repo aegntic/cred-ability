@@ -1,5 +1,7 @@
+/**
+ * @jest-environment jsdom
+ */
 import '@testing-library/jest-dom';
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import PopupContainer from '../../../src/browser-integration/popup/components/PopupContainer';
 import Navigation from '../../../src/browser-integration/popup/components/Navigation';
