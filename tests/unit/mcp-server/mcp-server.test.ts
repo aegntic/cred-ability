@@ -226,7 +226,7 @@ describe('MCPServer', () => {
         potential_vulnerabilities: [{
           type: 'plaintext_credentials',
           description: 'Credential exposed in plaintext',
-          severity: 'critical'
+          severity: 'critical' as const
         }]
       };
       
@@ -249,7 +249,7 @@ describe('MCPServer', () => {
         potential_vulnerabilities: [{
           type: 'excessive_permissions',
           description: 'Excessive AWS permissions',
-          severity: 'high'
+          severity: 'high' as const
         }]
       };
       
@@ -271,7 +271,7 @@ describe('MCPServer', () => {
         potential_vulnerabilities: [{
           type: 'plaintext_credentials',
           description: 'Credential exposed in plaintext',
-          severity: 'high'
+          severity: 'high' as const
         }]
       };
       

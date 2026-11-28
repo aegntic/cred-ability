@@ -32,7 +32,7 @@ credentialsRouter.get('/', async (req: express.Request, res: express.Response) =
     // Check if vault is unlocked
     if (!vaultService.isVaultUnlocked()) {
       logger.warn('Attempted to list credentials while vault is locked', { requestId });
-      return res.status(503).json({
+      res.status(503).json({
         status: 'error',
         error: {
           code: 'VAULT_LOCKED',
@@ -40,6 +40,7 @@ credentialsRouter.get('/', async (req: express.Request, res: express.Response) =
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     // Extract and validate query parameters
@@ -105,7 +106,7 @@ credentialsRouter.post('/', async (req: express.Request, res: express.Response) 
     // Check if vault is unlocked
     if (!vaultService.isVaultUnlocked()) {
       logger.warn('Attempted to create credential while vault is locked', { requestId });
-      return res.status(503).json({
+      res.status(503).json({
         status: 'error',
         error: {
           code: 'VAULT_LOCKED',
@@ -113,6 +114,7 @@ credentialsRouter.post('/', async (req: express.Request, res: express.Response) 
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     // Extract data from request body
@@ -121,7 +123,7 @@ credentialsRouter.post('/', async (req: express.Request, res: express.Response) 
     // Basic validation (add more robust validation as needed)
     if (!name || !type || !value) {
       logger.warn('Missing required fields for credential creation', { requestId, body: req.body });
-      return res.status(400).json({
+      res.status(400).json({
         status: 'error',
         error: {
           code: 'INVALID_INPUT',
@@ -129,6 +131,7 @@ credentialsRouter.post('/', async (req: express.Request, res: express.Response) 
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     logger.info('Creating credential', { name, type, service, requestId });
@@ -180,7 +183,7 @@ credentialsRouter.get('/:id', async (req: express.Request, res: express.Response
     // Check if vault is unlocked
     if (!vaultService.isVaultUnlocked()) {
       logger.warn('Attempted to get credential while vault is locked', { credentialId, requestId });
-      return res.status(503).json({
+      res.status(503).json({
         status: 'error',
         error: {
           code: 'VAULT_LOCKED',
@@ -188,6 +191,7 @@ credentialsRouter.get('/:id', async (req: express.Request, res: express.Response
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     logger.info('Retrieving credential', { credentialId, includeValue, requestId });
@@ -197,7 +201,7 @@ credentialsRouter.get('/:id', async (req: express.Request, res: express.Response
     // Handle not found case
     if (!credential) {
       logger.warn('Credential not found', { credentialId, requestId });
-      return res.status(404).json({
+      res.status(404).json({
         status: 'error',
         error: {
           code: 'CREDENTIAL_NOT_FOUND',
@@ -208,6 +212,7 @@ credentialsRouter.get('/:id', async (req: express.Request, res: express.Response
           timestamp: new Date().toISOString(),
         },
       });
+      return;
     }
 
     res.status(200).json({
@@ -248,7 +253,7 @@ credentialsRouter.put('/:id', async (req: express.Request, res: express.Response
         credentialId,
         requestId,
       });
-      return res.status(503).json({
+      res.status(503).json({
         status: 'error',
         error: {
           code: 'VAULT_LOCKED',
@@ -256,6 +261,7 @@ credentialsRouter.put('/:id', async (req: express.Request, res: express.Response
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     // Extract updates from request body
@@ -272,7 +278,7 @@ credentialsRouter.put('/:id', async (req: express.Request, res: express.Response
     // Basic validation: Ensure at least one field is being updated
     if (Object.values(updates).every(value => value === undefined)) {
       logger.warn('Attempted update with no fields specified', { credentialId, requestId });
-      return res.status(400).json({
+      res.status(400).json({
         status: 'error',
         error: {
           code: 'INVALID_INPUT',
@@ -280,12 +286,13 @@ credentialsRouter.put('/:id', async (req: express.Request, res: express.Response
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     // Validate status if provided
     if (status && !Object.values(CredentialStatus).includes(status as CredentialStatus)) {
       logger.warn('Invalid status value provided for update', { credentialId, status, requestId });
-      return res.status(400).json({
+      res.status(400).json({
         status: 'error',
         error: {
           code: 'INVALID_INPUT',
@@ -295,6 +302,7 @@ credentialsRouter.put('/:id', async (req: express.Request, res: express.Response
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     logger.info('Updating credential', { credentialId, updates, requestId });
@@ -304,7 +312,7 @@ credentialsRouter.put('/:id', async (req: express.Request, res: express.Response
     // Handle not found case
     if (!updatedCredential) {
       logger.warn('Credential not found for update', { credentialId, requestId });
-      return res.status(404).json({
+      res.status(404).json({
         status: 'error',
         error: {
           code: 'CREDENTIAL_NOT_FOUND',
@@ -315,6 +323,7 @@ credentialsRouter.put('/:id', async (req: express.Request, res: express.Response
           timestamp: new Date().toISOString(),
         },
       });
+      return;
     }
 
     res.status(200).json({
@@ -355,7 +364,7 @@ credentialsRouter.delete('/:id', async (req: express.Request, res: express.Respo
         credentialId,
         requestId,
       });
-      return res.status(503).json({
+      res.status(503).json({
         status: 'error',
         error: {
           code: 'VAULT_LOCKED',
@@ -363,6 +372,7 @@ credentialsRouter.delete('/:id', async (req: express.Request, res: express.Respo
         },
         metadata: { requestId, timestamp: new Date().toISOString() },
       });
+      return;
     }
 
     logger.info('Deleting credential', { credentialId, requestId });
@@ -372,7 +382,7 @@ credentialsRouter.delete('/:id', async (req: express.Request, res: express.Respo
     // Handle not found case
     if (!deleted) {
       logger.warn('Credential not found for deletion', { credentialId, requestId });
-      return res.status(404).json({
+      res.status(404).json({
         status: 'error',
         error: {
           code: 'CREDENTIAL_NOT_FOUND',
@@ -383,6 +393,7 @@ credentialsRouter.delete('/:id', async (req: express.Request, res: express.Respo
           timestamp: new Date().toISOString(),
         },
       });
+      return;
     }
 
     res.status(200).json({

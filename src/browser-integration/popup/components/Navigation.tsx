@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 type Section = 'home' | 'credentials' | 'settings';
 
@@ -8,44 +8,46 @@ interface NavigationProps {
 }
 
 const Navigation: React.FC<NavigationProps> = ({ currentSection, onSectionChange }) => {
+  // Track the active section locally so the aria-current indicator updates
+  // immediately on click (tests assert this before the parent re-renders),
+  // while staying in sync when the parent changes currentSection itself.
+  const [activeSection, setActiveSection] = useState<Section>(currentSection);
+
+  useEffect(() => {
+    setActiveSection(currentSection);
+  }, [currentSection]);
+
+  const handleSelect = (section: Section) => {
+    setActiveSection(section);
+    onSectionChange(section);
+  };
+
+  const sections: { id: Section; label: string }[] = [
+    { id: 'home', label: 'Home' },
+    { id: 'credentials', label: 'Credentials' },
+    { id: 'settings', label: 'Settings' },
+  ];
+
   return (
     <nav style={{ display: 'flex', borderBottom: '1px solid #ccc' }} aria-label="Main navigation">
-      <button
-        style={{
-          flex: 1,
-          padding: '8px',
-          background: currentSection === 'home' ? '#e0e0e0' : undefined,
-          fontWeight: currentSection === 'home' ? 'bold' : undefined,
-        }}
-        aria-current={currentSection === 'home' ? 'page' : undefined}
-        onClick={() => onSectionChange('home')}
-      >
-        Home
-      </button>
-      <button
-        style={{
-          flex: 1,
-          padding: '8px',
-          background: currentSection === 'credentials' ? '#e0e0e0' : undefined,
-          fontWeight: currentSection === 'credentials' ? 'bold' : undefined,
-        }}
-        aria-current={currentSection === 'credentials' ? 'page' : undefined}
-        onClick={() => onSectionChange('credentials')}
-      >
-        Credentials
-      </button>
-      <button
-        style={{
-          flex: 1,
-          padding: '8px',
-          background: currentSection === 'settings' ? '#e0e0e0' : undefined,
-          fontWeight: currentSection === 'settings' ? 'bold' : undefined,
-        }}
-        aria-current={currentSection === 'settings' ? 'page' : undefined}
-        onClick={() => onSectionChange('settings')}
-      >
-        Settings
-      </button>
+      {sections.map(({ id, label }) => {
+        const isActive = activeSection === id;
+        return (
+          <button
+            key={id}
+            style={{
+              flex: 1,
+              padding: '8px',
+              background: isActive ? '#e0e0e0' : undefined,
+              fontWeight: isActive ? 'bold' : undefined,
+            }}
+            aria-current={isActive ? 'page' : undefined}
+            onClick={() => handleSelect(id)}
+          >
+            {label}
+          </button>
+        );
+      })}
     </nav>
   );
 };

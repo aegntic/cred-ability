@@ -29,10 +29,6 @@ jobs:
         cache: npm
     - run: npm ci
     - name: Run unit tests
-      # All 5 existing suites are temporarily excluded via jest
-      # testPathIgnorePatterns (see package.json): they fail because of real
-      # source-vs-test mismatches and source type errors that cannot be
-      # repaired without changing application logic. --passWithNoTests keeps
-      # this job green until the suites are repaired; run
-      # `npm run test:known-failing` locally to see their current status.
-      run: npx jest --passWithNoTests
+      # Runs every suite in tests/ (testPathIgnorePatterns no longer excludes
+      # any of them; the source now satisfies all suites and tsc).
+      run: npx jest

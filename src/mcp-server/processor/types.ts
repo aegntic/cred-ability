@@ -8,15 +8,21 @@ import {
   ServiceType,
   RiskLevel,
   CredentialClassification,
-  SecurityRecommendation
+  SecurityRecommendation,
+  RecommendationType,
+  PriorityLevel,
+  ImpactLevel,
 } from '../../browser-integration/detection/types';
 
-export { 
-  CredentialType, 
-  ServiceType, 
-  RiskLevel, 
-  CredentialClassification, 
-  SecurityRecommendation 
+export {
+  CredentialType,
+  ServiceType,
+  RiskLevel,
+  CredentialClassification,
+  SecurityRecommendation,
+  RecommendationType,
+  PriorityLevel,
+  ImpactLevel,
 };
 
 export enum EventSource {
@@ -24,7 +30,7 @@ export enum EventSource {
   IDE = 'ide',
   CLI = 'cli',
   API = 'api',
-  SYSTEM = 'system'
+  SYSTEM = 'system',
 }
 
 export interface CredentialEvent {

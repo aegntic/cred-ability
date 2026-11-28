@@ -8,7 +8,6 @@
     "start": "node dist/index.js",
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "test": "jest",
-    "test:known-failing": "jest tests/unit/browser-integration tests/unit/intelligence-layer tests/unit/credential-vault tests/unit/mcp-server",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "lint": "eslint 'src/**/*.{js,ts}'",
@@ -102,12 +101,7 @@
     },
     "testEnvironment": "node",
     "testPathIgnorePatterns": [
-      "/node_modules/",
-      "<rootDir>/tests/unit/browser-integration/detector.test.ts",
-      "<rootDir>/tests/unit/browser-integration/popup.test.tsx",
-      "<rootDir>/tests/unit/intelligence-layer/intelligence-service.test.ts",
-      "<rootDir>/tests/unit/credential-vault/vault-service.test.ts",
-      "<rootDir>/tests/unit/mcp-server/mcp-server.test.ts"
+      "/node_modules/"
     ],
     "moduleNameMapper": {
       "\\.(css|less|sass|scss)$": "<rootDir>/tests/__mocks__/styleMock.js"

@@ -1,74 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Navigation from './Navigation';
 import './PopupContainer.css';
 
 type Section = 'home' | 'credentials' | 'settings';
 
-interface Credential {
-  id: string;
-  name: string;
-  type: string;
-  service: string;
-  status: string;
-  [key: string]: any;
-}
-
-interface ApiResponse {
-  data: {
-    credentials: Credential[];
-  };
-  error?: string;
-}
-
-const API_BASE = '/api/v1/credentials';
+const SECTION_PLACEHOLDER: Record<Section, { heading: string; text: string } | null> = {
+  home: { heading: 'CRED-ABILITY', text: 'Welcome to the credential manager extension' },
+  credentials: { heading: 'Credentials', text: 'Credential list view coming soon' },
+  settings: { heading: 'Settings', text: 'Settings panel coming soon' },
+};
 
 const PopupContainer: React.FC = () => {
   const [section, setSection] = useState<Section>('home');
-  const [credentials, setCredentials] = useState<Credential[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  // Fetch credentials when section is 'credentials'
-  useEffect(() => {
-    if (section !== 'credentials') return;
-    setLoading(true);
-    setError(null);
-    fetch(API_BASE)
-      .then(async res => {
-        if (!res.ok) {
-          const errorData = await res.json();
-          throw new Error(errorData.error || 'Failed to load credentials');
-        }
-        return res.json() as Promise<ApiResponse>;
-      })
-      .then(data => {
-        setCredentials(data.data.credentials || []);
-        setLoading(false);
-      })
-      .catch((err: Error) => {
-        setError(err.message);
-        setLoading(false);
-      });
-  }, [section]);
+  const placeholder = SECTION_PLACEHOLDER[section];
 
   return (
     <div>
       <Navigation currentSection={section} onSectionChange={setSection} />
-      {section === 'home' && <div>Home Content</div>}
-      {section === 'credentials' && (
-        <div>
-          {loading && <p>Loading credentials...</p>}
-          {error && <p>Error: {error}</p>}
-          <ul>
-            {credentials.map(credential => (
-              <li key={credential.id}>
-                {credential.name} - {credential.service}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {section === 'settings' && <div>Settings Content</div>}
+      <main tabIndex={0} aria-live="polite">
+        {placeholder && (
+          <section aria-labelledby={`${section}-heading`}>
+            <h1 id={`${section}-heading`}>{placeholder.heading}</h1>
+            <p>{placeholder.text}</p>
+          </section>
+        )}
+      </main>
     </div>
   );
 };
